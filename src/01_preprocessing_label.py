@@ -1,4 +1,3 @@
-$code = @'
 from pyspark.sql import functions as F
 from config import get_spark, read_raw, CLEAN_PATH
 
@@ -169,5 +168,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-'@
-[System.IO.File]::WriteAllText("$PWD\src\01_preprocessing_label.py", $code)
