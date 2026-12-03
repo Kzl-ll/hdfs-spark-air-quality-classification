@@ -11,6 +11,10 @@ hadoop.env             konfigurasi HDFS
 scripts/               unduh data, upload HDFS, verifikasi, jalankan job Spark
 src/                   kode PySpark (config.py dipakai bersama)
 docs/sumber-data.md    sumber, lisensi, DOI, sitasi
+docs/skema-label.md    ambang batas label dan ringkasan kualitas data (B)
+docs/hasil/            hasil analisis dan eksperimen skala dalam CSV (C)
+docs/grafik/           grafik hasil analisis untuk artikel (C)
+docs/hasil-analisis.md tabel dan grafik analisis, dibuat otomatis (C)
 docs/screenshots/      bukti HDFS dan Spark untuk artikel
 data/                  dataset lokal (tidak di-commit)
 ```
@@ -19,6 +23,7 @@ data/                  dataset lokal (tidak di-commit)
 - Docker Desktop (atau Docker Engine + Compose v2), RAM kosong minimal 4 GB
 - Windows: jalankan skrip `.sh` lewat **Git Bash** atau **WSL**
 - Skrip download butuh `curl`; ekstraksi otomatis memakai `unzip`, `python`, atau PowerShell, mana yang ada
+- Pembuatan grafik (langkah 9) dijalankan di laptop dan butuh `pip install pandas matplotlib`
 
 ## Menjalankan (urutan)
 ```bash
@@ -37,6 +42,25 @@ bash scripts/03_verify_hdfs.sh
 
 # 5. Spark membaca data dari HDFS 
 bash scripts/04_run_spark_read.sh
+
+# 6. Pembersihan data dan pelabelan (B)
+bash scripts/04_run_spark_read.sh 01_preprocessing_label.py
+
+# 7. Analisis Spark SQL (C), hasil ke /user/kelompok8/airquality/output/analisis
+bash scripts/04_run_spark_read.sh 02_analisis_spark_sql.py
+
+# 8. Eksperimen skala data 25%, 50%, 100% dengan 1 dan 2 core (C)
+bash scripts/07_eksperimen_skala.sh
+
+# 9. Ambil hasil dari HDFS ke docs/hasil, lalu buat grafik di docs/grafik (C)
+bash scripts/05_ambil_hasil_analisis.sh
+python scripts/06_grafik_analisis.py
+```
+
+Beban `latih_linearsvc` pada eksperimen skala membutuhkan `numpy` di container Spark. Jika muncul pesan numpy tidak tersedia:
+```bash
+docker compose exec -u root spark-master pip install numpy
+docker compose exec -u root spark-worker pip install numpy
 ```
 
 Web UI: HDFS http://localhost:9870 (menu Utilities -> Browse the file system), Spark Master http://localhost:8090.
@@ -74,6 +98,9 @@ HDFS ini berjalan di laptop masing-masing. Anggota lain cukup `git pull`, lalu u
 - [ ] HDFS Web UI, halaman Browse the file system pada `/user/kelompok8/airquality/raw`
 - [ ] Output `04_run_spark_read.sh` (skema, jumlah baris 420.768, null per kolom)
 - [ ] Spark Master UI di localhost:8090 (worker Alive, aplikasi selesai)
+- [ ] Output `02_analisis_spark_sql.py` (tabel hasil setiap analisis)
+- [ ] Output `07_eksperimen_skala.sh` (tabel waktu proses 1 core dan 2 core)
+- [ ] Grafik di `docs/grafik/` (dipakai langsung di artikel)
 
 ## Troubleshooting
 | Gejala | Penyebab / solusi |
