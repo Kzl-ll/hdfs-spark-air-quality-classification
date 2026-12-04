@@ -1,0 +1,21 @@
+musim,label_multikelas,kategori,jumlah,persentase
+Semi,0.0,Baik,15820,16.27
+Semi,1.0,Sedang,30752,31.62
+Semi,2.0,Tidak Sehat,37871,38.94
+Semi,3.0,Sangat Tidak Sehat,9833,10.11
+Semi,4.0,Berbahaya,2979,3.06
+Panas,0.0,Baik,14360,14.94
+Panas,1.0,Sedang,37043,38.53
+Panas,2.0,Tidak Sehat,37641,39.15
+Panas,3.0,Sangat Tidak Sehat,6592,6.86
+Panas,4.0,Berbahaya,509,0.53
+Gugur,0.0,Baik,18881,19.99
+Gugur,1.0,Sedang,28636,30.32
+Gugur,2.0,Tidak Sehat,30523,32.32
+Gugur,3.0,Sangat Tidak Sehat,11218,11.88
+Gugur,4.0,Berbahaya,5192,5.50
+Dingin,0.0,Baik,25823,27.38
+Dingin,1.0,Sedang,21437,22.73
+Dingin,2.0,Tidak Sehat,25574,27.11
+Dingin,3.0,Sangat Tidak Sehat,13186,13.98
+Dingin,4.0,Berbahaya,8298,8.80

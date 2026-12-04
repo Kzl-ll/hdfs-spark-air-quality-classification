@@ -1,0 +1,7 @@
+core,fraksi,jumlah_baris,beban,rata_detik,sb_detik,min_detik
+1,0.25,95911,agregasi_sql,0.912,0.053,0.875
+1,0.25,95911,latih_linearsvc,6.042,0.381,5.761
+1,0.5,191472,agregasi_sql,0.849,0.14,0.739
+1,0.5,191472,latih_linearsvc,5.464,0.45,5.187
+1,1.0,382168,agregasi_sql,0.746,0.143,0.649
+1,1.0,382168,latih_linearsvc,6.335,0.254,6.162
