@@ -18,6 +18,10 @@ Dataset diunduh langsung dari UCI memakai `scripts/01_download_dataset.sh`, lalu
 ## Sitasi
 Chen, S. (2017). *Beijing Multi-Site Air Quality* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5RK5G
 
+## Sumber ambang batas label
+- Label ISPU (peran B): Permen LHK No. P.14/MENLHK/SETJEN/KUM.1/7/2020 tentang Indeks Standar Pencemar Udara, lihat `skema-label.md`.
+- Label AQI (revisi dosen, peran D): HJ 633-2012 *Technical Regulation on Ambient Air Quality Index (on trial)*, Kementerian Lingkungan Hidup Tiongkok, lihat `skema-label-aqi.md`.
+
 ## Catatan etika dan keterbatasan
 - Data bersifat agregat pengukuran stasiun, tidak memuat data pribadi.
 - Data berasal dari Beijing (2013 sampai 2017), sehingga hasil model tidak otomatis berlaku untuk kondisi Indonesia. Tulis ini pada bagian keterbatasan artikel.

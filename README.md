@@ -12,7 +12,9 @@ scripts/               unduh data, upload HDFS, verifikasi, jalankan job Spark
 src/                   kode PySpark (config.py dipakai bersama)
 docs/sumber-data.md    sumber, lisensi, DOI, sitasi
 docs/skema-label.md    ambang batas label dan ringkasan kualitas data (B)
-docs/hasil/            hasil analisis dan eksperimen skala dalam CSV (C)
+docs/skema-label-aqi.md ambang AQI Tiongkok (HJ 633-2012), data per jam dan per hari (revisi dosen, D)
+docs/hasil-evaluasi-model.md metrik per kategori dan confusion matrix Linear SVC, dibuat otomatis (D)
+docs/hasil/            hasil analisis, eksperimen skala (C), dan evaluasi model aqi_*, ispu_* (D) dalam CSV
 docs/grafik/           grafik hasil analisis untuk artikel (C)
 docs/hasil-analisis.md tabel dan grafik analisis, dibuat otomatis (C)
 docs/screenshots/      bukti HDFS dan Spark untuk artikel
@@ -55,7 +57,21 @@ bash scripts/07_eksperimen_skala.sh
 # 9. Ambil hasil dari HDFS ke docs/hasil, lalu buat grafik di docs/grafik (C)
 bash scripts/05_ambil_hasil_analisis.sh
 python scripts/06_grafik_analisis.py
+
+# 10. Linear SVC dengan label ISPU: latih, evaluasi, ambil hasil ke docs/hasil/ispu_*.csv (D)
+bash scripts/09_evaluasi_ispu.sh
+
+# 11. Revisi dosen: label AQI Tiongkok per jam dan per hari, latih Linear SVC, bandingkan (D)
+#     05_label_aqi.py -> 06_train_aqi_banding.py -> docs/hasil/aqi_*.csv
+bash scripts/08_revisi_aqi.sh
+
+# 12. Tabel metrik per kategori dan confusion matrix ke docs/hasil-evaluasi-model.md (D)
+python3 scripts/10_tabel_evaluasi.py
 ```
+
+Langkah 10 dan 11 membutuhkan data bersih dari langkah 6. Seed acak 42 dipakai di semua pelatihan, jadi accuracy sama setiap dijalankan
+(waktu latih berbeda). Jalankan satu pekerjaan Spark pada satu waktu: worker hanya punya 2 core, pekerjaan kedua akan menunggu
+dan bisa menimpa data yang sedang dibaca pekerjaan pertama.
 
 Beban `latih_linearsvc` pada eksperimen skala membutuhkan `numpy` di container Spark. Jika muncul pesan numpy tidak tersedia:
 ```bash
@@ -75,8 +91,10 @@ Mematikan cluster:
 | Jalur | Isi | Pengisi |
 |---|---|---|
 | `/user/kelompok8/airquality/raw` | CSV mentah, jangan diubah | A |
-| `/user/kelompok8/airquality/clean` | data bersih + label | B |
-| `/user/kelompok8/airquality/output` | hasil analisis, prediksi, metrik | C, D |
+| `/user/kelompok8/airquality/clean` | data bersih + label ISPU | B |
+| `/user/kelompok8/airquality/clean_aqi_jam` | data per jam + label AQI Tiongkok (revisi dosen) | D |
+| `/user/kelompok8/airquality/clean_aqi_hari` | data per hari + label AQI Tiongkok (revisi dosen) | D |
+| `/user/kelompok8/airquality/output` | hasil analisis, prediksi, metrik (`evaluasi_model`, `evaluasi_aqi`) | C, D |
 
 ## Menulis job Spark baru
 Taruh file di `src/`, lalu:
@@ -101,6 +119,9 @@ HDFS ini berjalan di laptop masing-masing. Anggota lain cukup `git pull`, lalu u
 - [ ] Output `02_analisis_spark_sql.py` (tabel hasil setiap analisis)
 - [ ] Output `07_eksperimen_skala.sh` (tabel waktu proses 1 core dan 2 core)
 - [ ] Grafik di `docs/grafik/` (dipakai langsung di artikel)
+- [ ] Output `05_label_aqi.py` (distribusi kategori AQI per jam dan per hari, cek silang Spark dan Python) (D)
+- [ ] Output `06_train_aqi_banding.py` (tuning, metrik, confusion matrix, tabel perbandingan jam dan hari) (D)
+- [ ] Spark Master UI: aplikasi `06-Train-AQI-Banding` selesai (D)
 
 ## Troubleshooting
 | Gejala | Penyebab / solusi |
